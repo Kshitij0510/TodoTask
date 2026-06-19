@@ -1,0 +1,27 @@
+node_modules
+
+# Dependencies and package managers
+package-lock.json
+!frontend/package-lock.json
+!backend/package-lock.json
+!electron-app/package-lock.json
+
+# Build outputs
+dist
+out
+.next
+frontend/out
+electron-app/out
+electron-app/frontend-out
+electron-app/backend-dist
+electron-app/.vite
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+
+# Logs and environment
+*.log
+.env
+.env.*

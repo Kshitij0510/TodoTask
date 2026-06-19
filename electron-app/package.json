@@ -1,0 +1,54 @@
+{
+  "name": "electron-app",
+  "productName": "Todo Desktop",
+  "version": "1.0.0",
+  "description": "Desktop todo app built with Electron, Next.js, NestJS, and SQLite.",
+  "main": ".vite/build/main.js",
+  "private": true,
+  "scripts": {
+    "start": "npm --prefix ../frontend run build && npm --prefix ../backend run build && npm run prepare-assets && npm run start:electron",
+    "start:electron": "electron-forge start",
+    "prepare-assets": "node ../scripts/prepare-electron-assets.js",
+    "premake": "npm run prepare-assets",
+    "prepackage": "npm run prepare-assets",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "lint": "eslint --ext .ts,.tsx ."
+  },
+  "keywords": [
+    "electron",
+    "nextjs",
+    "nestjs",
+    "sqlite",
+    "todo"
+  ],
+  "author": {
+    "name": "Kshitij",
+    "email": "kshitijoza04@gmail.com"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@electron-forge/cli": "^7.11.2",
+    "@electron-forge/maker-base": "^7.11.2",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.11.2",
+    "@electron-forge/plugin-fuses": "^7.11.2",
+    "@electron-forge/plugin-vite": "^7.11.2",
+    "@electron/fuses": "^1.8.0",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
+    "app-builder-lib": "^26.15.3",
+    "electron": "42.4.1",
+    "eslint": "^8.57.1",
+    "eslint-plugin-import": "^2.32.0",
+    "typescript": "~4.5.4",
+    "vite": "^5.4.21"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.27",
+    "@nestjs/core": "^11.1.27",
+    "@nestjs/platform-express": "^11.1.27",
+    "better-sqlite3": "^12.11.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  }
+}

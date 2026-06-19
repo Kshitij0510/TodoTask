@@ -1,0 +1,16 @@
+{
+  "name": "electron-todo-task",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix frontend install && npm --prefix backend install && npm --prefix electron-app install",
+    "start": "npm run build && npm --prefix electron-app run start:electron",
+    "dev": "npm run start",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "prepare:electron": "node scripts/prepare-electron-assets.js",
+    "build": "npm run build:frontend && npm run build:backend && npm run prepare:electron",
+    "make": "npm run build && npm --prefix electron-app run make",
+    "lint": "npm --prefix frontend run lint && npm --prefix backend run lint && npm --prefix electron-app run lint"
+  }
+}
