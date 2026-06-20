@@ -36,7 +36,11 @@ jobs:
       - name: Build NestJS
         run: npm --prefix backend run build
 
+      - name: Prepare Electron assets
+        run: npm --prefix electron-app run prepare-assets
+
       - name: Package installer
+        working-directory: electron-app
         run: npm run make
 
       - name: Upload installer artifacts
