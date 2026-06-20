@@ -113,7 +113,10 @@ export default function WeatherPage() {
               className="rounded-[1.75rem] border border-orange-200/80 bg-orange-50/70 p-5"
               onSubmit={loadWeather}
             >
-              <label className="text-sm font-black uppercase tracking-[0.18em] text-orange-700" htmlFor="city">
+              <label
+                className="text-sm font-black uppercase tracking-[0.18em] text-orange-700"
+                htmlFor="city"
+              >
                 Select city
               </label>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">

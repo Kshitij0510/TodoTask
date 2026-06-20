@@ -58,9 +58,13 @@ export default function Home() {
       return;
     }
 
-    await getTodoApi().addTodo(title);
-    setTitle("");
-    await loadTodos();
+    try {
+      await getTodoApi().addTodo(title);
+      setTitle("");
+      await loadTodos();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not add todo.");
+    }
   };
 
   const saveTodo = async (id: number) => {
@@ -68,10 +72,14 @@ export default function Home() {
       return;
     }
 
-    await getTodoApi().updateTodo(id, editingTitle);
-    setEditingId(null);
-    setEditingTitle("");
-    await loadTodos();
+    try {
+      await getTodoApi().updateTodo(id, editingTitle);
+      setEditingId(null);
+      setEditingTitle("");
+      await loadTodos();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save todo.");
+    }
   };
 
   const startEditing = (todo: Todo) => {
@@ -234,8 +242,12 @@ export default function Home() {
                     checked={todo.done}
                     className="h-5 w-5 accent-orange-600"
                     onChange={async () => {
-                      await getTodoApi().toggleTodo(todo.id);
-                      await loadTodos();
+                      try {
+                        await getTodoApi().toggleTodo(todo.id);
+                        await loadTodos();
+                      } catch (err) {
+                        setError(err instanceof Error ? err.message : "Could not update todo.");
+                      }
                     }}
                     type="checkbox"
                   />
@@ -282,8 +294,12 @@ export default function Home() {
                     <button
                       className="rounded-full bg-red-50 px-4 py-2 text-xs font-black text-red-700"
                       onClick={async () => {
-                        await getTodoApi().deleteTodo(todo.id);
-                        await loadTodos();
+                        try {
+                          await getTodoApi().deleteTodo(todo.id);
+                          await loadTodos();
+                        } catch (err) {
+                          setError(err instanceof Error ? err.message : "Could not delete todo.");
+                        }
                       }}
                       type="button"
                     >

@@ -1,0 +1,47 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend
+        working-directory: frontend
+        run: npm ci
+
+      - name: Install backend
+        working-directory: backend
+        run: npm ci
+
+      - name: Install electron app
+        working-directory: electron-app
+        run: npm ci
+
+      - name: Build Next.js
+        run: npm --prefix frontend run build
+
+      - name: Build NestJS
+        run: npm --prefix backend run build
+
+      - name: Package installer
+        run: npm run make
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: todo-desktop-installer
+          path: electron-app/out/make/**
+          if-no-files-found: error
