@@ -8,8 +8,9 @@ const config: ForgeConfig = {
     name: 'TodoDesktop',
     executableName: 'TodoDesktop',
     asar: {
-      unpack: '{backend-dist/**,node_modules/better-sqlite3/**}',
+      unpack: 'node_modules/better-sqlite3/**',
     },
+    extraResource: ['frontend-out', 'backend-dist'],
   },
   rebuildConfig: {},
   makers: [

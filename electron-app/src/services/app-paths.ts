@@ -1,13 +1,18 @@
 import { app } from 'electron';
 import path from 'node:path';
 
-export const getFrontendPath = () => path.join(app.getAppPath(), 'frontend-out');
+export const getFrontendPath = () =>
+  app.isPackaged
+    ? path.join(process.resourcesPath, 'frontend-out')
+    : path.join(app.getAppPath(), 'frontend-out');
 
 export const getBackendEntryPath = () => {
-  const backendEntryPath = path.join(app.getAppPath(), 'backend-dist', 'main.js');
+  const backendEntryPath = app.isPackaged
+    ? path.join(process.resourcesPath, 'backend-dist', 'main.js')
+    : path.join(app.getAppPath(), 'backend-dist', 'main.js');
 
   return app.isPackaged
-    ? backendEntryPath.replace('app.asar', 'app.asar.unpacked')
+    ? backendEntryPath
     : backendEntryPath;
 };
 
