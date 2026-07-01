@@ -10,7 +10,7 @@ const config: ForgeConfig = {
     asar: {
       unpack: 'node_modules/better-sqlite3/**',
     },
-    extraResource: ['frontend-out', 'backend-dist'],
+    extraResource: ['frontend-out', 'backend-dist', 'backend-node_modules'],
   },
   rebuildConfig: {},
   makers: [

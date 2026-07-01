@@ -7,15 +7,14 @@ export const getFrontendPath = () =>
     : path.join(app.getAppPath(), 'frontend-out');
 
 export const getBackendEntryPath = () => {
-  const backendEntryPath = app.isPackaged
+  return app.isPackaged
     ? path.join(process.resourcesPath, 'backend-dist', 'main.js')
     : path.join(app.getAppPath(), 'backend-dist', 'main.js');
-
-  return app.isPackaged
-    ? backendEntryPath
-    : backendEntryPath;
 };
 
-export const getBackendNodePath = () => path.join(app.getAppPath(), 'node_modules');
+export const getBackendNodePath = () =>
+  app.isPackaged
+    ? path.join(process.resourcesPath, 'backend-node_modules')
+    : path.join(app.getAppPath(), 'node_modules');
 
 export const getTodoDatabasePath = () => path.join(app.getPath('userData'), 'todos.db');

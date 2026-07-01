@@ -14,6 +14,11 @@ const copies = [
     to: path.join(root, 'electron-app', 'backend-dist'),
     label: 'NestJS backend build',
   },
+  {
+    from: path.join(root, 'backend', 'node_modules'),
+    to: path.join(root, 'electron-app', 'backend-node_modules'),
+    label: 'NestJS backend dependencies',
+  },
 ];
 
 for (const copy of copies) {
